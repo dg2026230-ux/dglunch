@@ -20,49 +20,82 @@ st.write("오늘 가장 맛있는 메뉴에 하트를 눌러 주세요!")
 st.divider()
 
 # --------------------------------
-# 3. 오늘의 급식 메뉴
+# 3. 메뉴 이름과 사진 주소
 # --------------------------------
 menus = [
-    "친환경잡곡밥",
-    "꿀호떡",
-    "설렁탕",
-    "고등어무조림",
-    "시금치나물",
-    "미트볼데리야끼볶음",
-    "배추김치"
+    {
+        "name": "친환경잡곡밥",
+        "image": "https://greatsong.github.io/screens/meal/d/c53d23e437.webp"
+    },
+    {
+        "name": "꿀호떡",
+        "image": "https://greatsong.github.io/screens/meal/d/59b516dc57.webp"
+    },
+    {
+        "name": "설렁탕",
+        "image": "https://greatsong.github.io/screens/meal/d/5e8289afa5.webp"
+    },
+    {
+        "name": "고등어무조림",
+        "image": "https://greatsong.github.io/screens/meal/d/99642e7234.webp"
+    },
+    {
+        "name": "시금치나물",
+        "image": "https://greatsong.github.io/screens/meal/d/84e0a53dd7.webp"
+    },
+    {
+        "name": "미트볼데리야끼볶음",
+        "image": "https://greatsong.github.io/screens/meal/d/9a1ecd6e01.webp"
+    },
+    {
+        "name": "배추김치",
+        "image": "https://greatsong.github.io/screens/meal/d/5c64fa15e3.webp"
+    }
 ]
 
 # --------------------------------
 # 4. 메뉴별 하트 수 초기화
 # --------------------------------
-# session_state를 이용하면 버튼을 눌러도
+# session_state를 사용하면 버튼을 눌러도
 # 현재 접속 세션의 하트 수가 유지됩니다.
 if "heart_counts" not in st.session_state:
     st.session_state.heart_counts = {
-        menu: 0 for menu in menus
+        menu["name"]: 0 for menu in menus
     }
 
 # --------------------------------
-# 5. 메뉴와 하트 버튼 표시
+# 5. 메뉴와 사진, 하트 버튼 표시
 # --------------------------------
 st.markdown("### 🍴 오늘의 메뉴")
 
 for index, menu in enumerate(menus):
 
-    # 메뉴와 하트 버튼을 한 줄에 배치
-    col1, col2 = st.columns([4, 1])
+    # 사진, 메뉴 이름, 하트 버튼을 한 줄에 배치
+    col1, col2, col3 = st.columns([1, 3, 1])
 
     with col1:
-        st.write(f"**{index + 1}. {menu}**")
+        # 메뉴 사진 표시
+        st.image(
+            menu["image"],
+            width=75
+        )
 
     with col2:
-        # 버튼을 누르면 해당 메뉴의 하트 수 증가
+        # 메뉴 이름 표시
+        st.write("")
+        st.write(f"**{index + 1}. {menu['name']}**")
+
+    with col3:
+        # 하트 버튼 표시
         if st.button(
-            f"❤️ {st.session_state.heart_counts[menu]}",
+            f"❤️ {st.session_state.heart_counts[menu['name']]}",
             key=f"heart_{index}",
             use_container_width=True
         ):
-            st.session_state.heart_counts[menu] += 1
+            # 버튼을 누르면 해당 메뉴의 하트 수 1 증가
+            st.session_state.heart_counts[menu["name"]] += 1
+
+            # 화면 새로고침
             st.rerun()
 
 st.divider()
